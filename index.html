@@ -1,0 +1,1266 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CMS: WordPress, Magento, Joomla, Drupal & Shopify</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --wordpress-blue: #21759B;
+            --wordpress-dark: #195472;
+            --wordpress-light: #E7F2F7;
+            --magento-orange: #EE6723;
+            --magento-dark: #D45A1F;
+            --magento-light: #FDF0E8;
+            --joomla-green: #5091CD;
+            --joomla-dark: #3A6B9E;
+            --joomla-light: #E8F1F9;
+            --drupal-blue: #0077C0;
+            --drupal-dark: #005A8F;
+            --drupal-light: #E6F2FA;
+            --shopify-green: #96BF48;
+            --shopify-dark: #7DA63E;
+            --shopify-light: #F2F7E8;
+            --text-color: #333;
+            --light-gray: #f5f5f5;
+            --medium-gray: #e0e0e0;
+            --dark-gray: #666;
+            --success-color: #27ae60;
+            --warning-color: #f39c12;
+            --error-color: #e74c3c;
+            --linkedin-blue: #0077b5;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            color: var(--text-color);
+            line-height: 1.6;
+            background-color: #f9f9f9;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        header {
+            background: linear-gradient(135deg, var(--wordpress-dark), var(--magento-dark), var(--joomla-dark), var(--drupal-dark), var(--shopify-dark));
+            color: white;
+            padding: 60px 0 40px;
+            text-align: center;
+            position: relative;
+        }
+        
+        .signature {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            text-align: right;
+        }
+        
+        .signature p {
+            margin-bottom: 8px;
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+        
+        .linkedin-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background-color: var(--linkedin-blue);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 4px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+        
+        .linkedin-btn:hover {
+            background-color: #006097;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+        
+        .logo {
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        section {
+            padding: 60px 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 40px;
+            color: var(--wordpress-dark);
+            font-size: 2rem;
+            position: relative;
+        }
+        
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--wordpress-blue), var(--magento-orange), var(--joomla-green), var(--drupal-blue), var(--shopify-green));
+            margin: 10px auto;
+        }
+        
+        .magento-section .section-title {
+            color: var(--magento-dark);
+        }
+        
+        .joomla-section .section-title {
+            color: var(--joomla-dark);
+        }
+        
+        .drupal-section .section-title {
+            color: var(--drupal-dark);
+        }
+        
+        .shopify-section .section-title {
+            color: var(--shopify-dark);
+        }
+        
+        .card {
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            padding: 30px;
+            margin-bottom: 30px;
+        }
+        
+        .card h3 {
+            margin-bottom: 15px;
+            font-size: 1.5rem;
+        }
+        
+        .wordpress-card h3 {
+            color: var(--wordpress-dark);
+        }
+        
+        .magento-card h3 {
+            color: var(--magento-dark);
+        }
+        
+        .joomla-card h3 {
+            color: var(--joomla-dark);
+        }
+        
+        .drupal-card h3 {
+            color: var(--drupal-dark);
+        }
+        
+        .shopify-card h3 {
+            color: var(--shopify-dark);
+        }
+        
+        .five-columns {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 15px;
+        }
+        
+        .two-columns {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+        
+        .pros-cons {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+        
+        .pros, .cons {
+            padding: 20px;
+            border-radius: 8px;
+        }
+        
+        .wordpress-pros {
+            background-color: rgba(33, 117, 155, 0.1);
+            border-left: 4px solid var(--wordpress-blue);
+        }
+        
+        .wordpress-cons {
+            background-color: rgba(255, 0, 0, 0.05);
+            border-left: 4px solid #ff6b6b;
+        }
+        
+        .magento-pros {
+            background-color: rgba(238, 103, 35, 0.1);
+            border-left: 4px solid var(--magento-orange);
+        }
+        
+        .magento-cons {
+            background-color: rgba(255, 0, 0, 0.05);
+            border-left: 4px solid #ff6b6b;
+        }
+        
+        .joomla-pros {
+            background-color: rgba(80, 145, 205, 0.1);
+            border-left: 4px solid var(--joomla-green);
+        }
+        
+        .joomla-cons {
+            background-color: rgba(255, 0, 0, 0.05);
+            border-left: 4px solid #ff6b6b;
+        }
+        
+        .drupal-pros {
+            background-color: rgba(0, 119, 192, 0.1);
+            border-left: 4px solid var(--drupal-blue);
+        }
+        
+        .drupal-cons {
+            background-color: rgba(255, 0, 0, 0.05);
+            border-left: 4px solid #ff6b6b;
+        }
+        
+        .shopify-pros {
+            background-color: rgba(150, 191, 72, 0.1);
+            border-left: 4px solid var(--shopify-green);
+        }
+        
+        .shopify-cons {
+            background-color: rgba(255, 0, 0, 0.05);
+            border-left: 4px solid #ff6b6b;
+        }
+        
+        .pros h4, .cons h4 {
+            margin-bottom: 15px;
+            font-size: 1.2rem;
+        }
+        
+        .pros ul, .cons ul {
+            padding-left: 20px;
+        }
+        
+        .pros li, .cons li {
+            margin-bottom: 8px;
+        }
+        
+        .timeline {
+            position: relative;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .timeline::after {
+            content: '';
+            position: absolute;
+            width: 4px;
+            background: linear-gradient(to bottom, var(--wordpress-blue), var(--magento-orange), var(--joomla-green), var(--drupal-blue), var(--shopify-green));
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            margin-left: -2px;
+        }
+        
+        .timeline-item {
+            padding: 10px 40px;
+            position: relative;
+            width: 50%;
+            box-sizing: border-box;
+        }
+        
+        .timeline-item:nth-child(odd) {
+            left: 0;
+        }
+        
+        .timeline-item:nth-child(even) {
+            left: 50%;
+        }
+        
+        .timeline-content {
+            padding: 20px;
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        
+        .timeline-item::after {
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background-color: white;
+            border-radius: 50%;
+            top: 20px;
+            z-index: 1;
+        }
+        
+        .wordpress-item::after {
+            border: 4px solid var(--wordpress-blue);
+        }
+        
+        .magento-item::after {
+            border: 4px solid var(--magento-orange);
+        }
+        
+        .joomla-item::after {
+            border: 4px solid var(--joomla-green);
+        }
+        
+        .drupal-item::after {
+            border: 4px solid var(--drupal-blue);
+        }
+        
+        .shopify-item::after {
+            border: 4px solid var(--shopify-green);
+        }
+        
+        .timeline-item:nth-child(odd)::after {
+            right: -12px;
+        }
+        
+        .timeline-item:nth-child(even)::after {
+            left: -12px;
+        }
+        
+        .commands-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+        }
+        
+        .command-card {
+            background-color: white;
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        
+        .wordpress-command-card {
+            border-left: 4px solid var(--wordpress-blue);
+        }
+        
+        .magento-command-card {
+            border-left: 4px solid var(--magento-orange);
+        }
+        
+        .joomla-command-card {
+            border-left: 4px solid var(--joomla-green);
+        }
+        
+        .drupal-command-card {
+            border-left: 4px solid var(--drupal-blue);
+        }
+        
+        .shopify-command-card {
+            border-left: 4px solid var(--shopify-green);
+        }
+        
+        .command-card h4 {
+            margin-bottom: 10px;
+        }
+        
+        .wordpress-command-card h4 {
+            color: var(--wordpress-dark);
+        }
+        
+        .magento-command-card h4 {
+            color: var(--magento-dark);
+        }
+        
+        .joomla-command-card h4 {
+            color: var(--joomla-dark);
+        }
+        
+        .drupal-command-card h4 {
+            color: var(--drupal-dark);
+        }
+        
+        .shopify-command-card h4 {
+            color: var(--shopify-dark);
+        }
+        
+        .command-card code {
+            background-color: var(--light-gray);
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: 'Courier New', monospace;
+            display: block;
+            margin: 5px 0;
+        }
+        
+        .error-list {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .error-item {
+            background-color: white;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            border-left: 4px solid #ff6b6b;
+        }
+        
+        .error-item h4 {
+            color: #d63031;
+            margin-bottom: 10px;
+        }
+        
+        .faq-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .faq-item {
+            background-color: white;
+            border-radius: 8px;
+            padding: 25px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        
+        .wordpress-faq-item {
+            border-left: 4px solid var(--wordpress-blue);
+        }
+        
+        .magento-faq-item {
+            border-left: 4px solid var(--magento-orange);
+        }
+        
+        .joomla-faq-item {
+            border-left: 4px solid var(--joomla-green);
+        }
+        
+        .drupal-faq-item {
+            border-left: 4px solid var(--drupal-blue);
+        }
+        
+        .shopify-faq-item {
+            border-left: 4px solid var(--shopify-green);
+        }
+        
+        .faq-question {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .wordpress-faq-question {
+            color: var(--wordpress-dark);
+        }
+        
+        .magento-faq-question {
+            color: var(--magento-dark);
+        }
+        
+        .joomla-faq-question {
+            color: var(--joomla-dark);
+        }
+        
+        .drupal-faq-question {
+            color: var(--drupal-dark);
+        }
+        
+        .shopify-faq-question {
+            color: var(--shopify-dark);
+        }
+        
+        .faq-answer {
+            display: none;
+            padding-top: 15px;
+            border-top: 1px solid var(--medium-gray);
+            margin-top: 10px;
+        }
+        
+        .faq-toggle {
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+        
+        .wordpress-faq-toggle {
+            color: var(--wordpress-dark);
+        }
+        
+        .magento-faq-toggle {
+            color: var(--magento-dark);
+        }
+        
+        .joomla-faq-toggle {
+            color: var(--joomla-dark);
+        }
+        
+        .drupal-faq-toggle {
+            color: var(--drupal-dark);
+        }
+        
+        .shopify-faq-toggle {
+            color: var(--shopify-dark);
+        }
+        
+        .faq-item.active .faq-answer {
+            display: block;
+        }
+        
+        .command-category {
+            margin-bottom: 30px;
+        }
+        
+        .command-category h3 {
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--light-gray);
+        }
+        
+        .wordpress-command-category h3 {
+            color: var(--wordpress-dark);
+            border-bottom: 2px solid var(--wordpress-light);
+        }
+        
+        .magento-command-category h3 {
+            color: var(--magento-dark);
+            border-bottom: 2px solid var(--magento-light);
+        }
+        
+        .joomla-command-category h3 {
+            color: var(--joomla-dark);
+            border-bottom: 2px solid var(--joomla-light);
+        }
+        
+        .drupal-command-category h3 {
+            color: var(--drupal-dark);
+            border-bottom: 2px solid var(--drupal-light);
+        }
+        
+        .shopify-command-category h3 {
+            color: var(--shopify-dark);
+            border-bottom: 2px solid var(--shopify-light);
+        }
+        
+        .command-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 15px;
+        }
+        
+        .command-example {
+            background-color: #f8f9fa;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 4px;
+        }
+        
+        .wordpress-command-example {
+            border-left: 3px solid var(--wordpress-blue);
+        }
+        
+        .magento-command-example {
+            border-left: 3px solid var(--magento-orange);
+        }
+        
+        .joomla-command-example {
+            border-left: 3px solid var(--joomla-green);
+        }
+        
+        .drupal-command-example {
+            border-left: 3px solid var(--drupal-blue);
+        }
+        
+        .shopify-command-example {
+            border-left: 3px solid var(--shopify-green);
+        }
+        
+        .command-example code {
+            background-color: #2d3748;
+            color: #e2e8f0;
+            padding: 10px;
+            border-radius: 4px;
+            display: block;
+            overflow-x: auto;
+        }
+        
+        .cms-comparison {
+            background: white;
+            border-radius: 8px;
+            padding: 30px;
+            margin-top: 40px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+        
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .comparison-item {
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+        }
+        
+        .wordpress-comparison {
+            background-color: rgba(33, 117, 155, 0.05);
+            border: 2px solid var(--wordpress-light);
+        }
+        
+        .magento-comparison {
+            background-color: rgba(238, 103, 35, 0.05);
+            border: 2px solid var(--magento-light);
+        }
+        
+        .joomla-comparison {
+            background-color: rgba(80, 145, 205, 0.05);
+            border: 2px solid var(--joomla-light);
+        }
+        
+        .drupal-comparison {
+            background-color: rgba(0, 119, 192, 0.05);
+            border: 2px solid var(--drupal-light);
+        }
+        
+        .shopify-comparison {
+            background-color: rgba(150, 191, 72, 0.05);
+            border: 2px solid var(--shopify-light);
+        }
+        
+        .platform-icon {
+            font-size: 2rem;
+            margin-bottom: 15px;
+        }
+        
+        footer {
+            background: linear-gradient(135deg, var(--wordpress-dark), var(--magento-dark), var(--joomla-dark), var(--drupal-dark), var(--shopify-dark));
+            color: white;
+            text-align: center;
+            padding: 40px 0;
+        }
+        
+        .footer-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+        }
+        
+        .footer-signature {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .footer-signature p {
+            margin: 0;
+        }
+        
+        .hashtags {
+            margin-top: 20px;
+            font-size: 1.1rem;
+        }
+        
+        .hashtags span {
+            margin: 0 5px;
+        }
+        
+        @media (max-width: 1200px) {
+            .five-columns, .comparison-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .two-columns, .pros-cons, .five-columns, .comparison-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .timeline::after {
+                left: 31px;
+            }
+            
+            .timeline-item {
+                width: 100%;
+                padding-left: 70px;
+                padding-right: 25px;
+            }
+            
+            .timeline-item:nth-child(even) {
+                left: 0;
+            }
+            
+            .timeline-item::after {
+                left: 21px;
+            }
+            
+            .timeline-item:nth-child(odd)::after, 
+            .timeline-item:nth-child(even)::after {
+                left: 21px;
+            }
+            
+            .signature {
+                position: static;
+                text-align: center;
+                margin-top: 20px;
+            }
+            
+            .footer-content {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="signature">
+                <p>Desenvolvido por:</p>
+                <a href="https://www.linkedin.com/in/rafael-ferreira-dev/" class="linkedin-btn" target="_blank">
+                    <i class="fab fa-linkedin"></i>
+                    Rafael Ferreira da Silva
+                </a>
+            </div>
+            <div class="logo">📱</div>
+            <h1>CMS: WordPress, Magento, Joomla, Drupal & Shopify</h1>
+            <p class="subtitle">Guia completo sobre os principais sistemas de gerenciamento de conteúdo. Domine as ferramentas que alimentam 65% da web.</p>
+        </div>
+    </header>
+    
+    <section id="about">
+        <div class="container">
+            <h2 class="section-title">Sobre os CMS</h2>
+            <div class="card">
+                <div class="five-columns">
+                    <div class="comparison-item wordpress-comparison">
+                        <div class="platform-icon">📝</div>
+                        <h3>WordPress</h3>
+                        <p><strong>63% market share</strong></p>
+                        <p>CMS mais popular do mundo, focado em blogs e sites simples</p>
+                        <p><strong>PHP + MySQL</strong></p>
+                    </div>
+                    <div class="comparison-item magento-comparison">
+                        <div class="platform-icon">🛒</div>
+                        <h3>Magento</h3>
+                        <p><strong>E-commerce enterprise</strong></p>
+                        <p>Plataforma robusta para lojas virtuais de grande porte</p>
+                        <p><strong>PHP + Zend Framework</strong></p>
+                    </div>
+                    <div class="comparison-item joomla-comparison">
+                        <div class="platform-icon">🌐</div>
+                        <h3>Joomla</h3>
+                        <p><strong>CMS flexível</strong></p>
+                        <p>Equilíbrio entre simplicidade e recursos avançados</p>
+                        <p><strong>PHP + MySQL</strong></p>
+                    </div>
+                    <div class="comparison-item drupal-comparison">
+                        <div class="platform-icon">🏢</div>
+                        <h3>Drupal</h3>
+                        <p><strong>CMS enterprise</strong></p>
+                        <p>Focado em sites corporativos complexos e alta customização</p>
+                        <p><strong>PHP + Symfony</strong></p>
+                    </div>
+                    <div class="comparison-item shopify-comparison">
+                        <div class="platform-icon">🛍️</div>
+                        <h3>Shopify</h3>
+                        <p><strong>SaaS e-commerce</strong></p>
+                        <p>Plataforma hospedada para lojas virtuais de todos os tamanhos</p>
+                        <p><strong>Liquid + Ruby</strong></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section id="pros-cons">
+        <div class="container">
+            <h2 class="section-title">Vantagens e Desvantagens</h2>
+            
+            <div class="cms-comparison">
+                <h3 style="text-align: center; margin-bottom: 30px;">📊 Comparação Entre CMS</h3>
+                <div class="comparison-grid">
+                    <div class="comparison-item wordpress-comparison">
+                        <h4>📝 WordPress</h4>
+                        <p><strong>+</strong> Fácil de usar</p>
+                        <p><strong>+</strong> Maior comunidade</p>
+                        <p><strong>+</strong> Muitos temas/plugins</p>
+                        <p><strong>-</strong> Performance</p>
+                        <p><strong>-</strong> Segurança</p>
+                    </div>
+                    <div class="comparison-item magento-comparison">
+                        <h4>🛒 Magento</h4>
+                        <p><strong>+</strong> Poderoso e-commerce</p>
+                        <p><strong>+</strong> Altamente escalável</p>
+                        <p><strong>+</strong> Muitas features</p>
+                        <p><strong>-</strong> Complexo</p>
+                        <p><strong>-</strong> Caro</p>
+                    </div>
+                    <div class="comparison-item joomla-comparison">
+                        <h4>🌐 Joomla</h4>
+                        <p><strong>+</strong> Equilíbrio ideal</p>
+                        <p><strong>+</strong> ACL avançado</p>
+                        <p><strong>+</strong> Multilíngue nativo</p>
+                        <p><strong>-</strong> Comunidade menor</p>
+                        <p><strong>-</strong> Menos temas</p>
+                    </div>
+                    <div class="comparison-item drupal-comparison">
+                        <h4>🏢 Drupal</h4>
+                        <p><strong>+</strong> Muito flexível</p>
+                        <p><strong>+</strong> Excelente segurança</p>
+                        <p><strong>+</strong> Performance</p>
+                        <p><strong>-</strong> Curva de aprendizado</p>
+                        <p><strong>-</strong> Complexo</p>
+                    </div>
+                    <div class="comparison-item shopify-comparison">
+                        <h4>🛍️ Shopify</h4>
+                        <p><strong>+</strong> Fácil de usar</p>
+                        <p><strong>+</strong> Sem preocupações técnicas</p>
+                        <p><strong>+</strong> App store rica</p>
+                        <p><strong>-</strong> Mensalidade</p>
+                        <p><strong>-</strong> Menos customização</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section id="usage">
+        <div class="container">
+            <h2 class="section-title">Quando Usar Cada CMS</h2>
+            <div class="two-columns">
+                <div class="card wordpress-card">
+                    <h3>✅ WordPress - Ideal para:</h3>
+                    <ul>
+                        <li>Blogs e sites pessoais</li>
+                        <li>Sites corporativos simples</li>
+                        <li>Portfólios e landing pages</li>
+                        <li>Lojas pequenas (WooCommerce)</li>
+                        <li>MVP e protótipos rápidos</li>
+                    </ul>
+                </div>
+                <div class="card magento-card">
+                    <h3>🛒 Magento - Recomendado para:</h3>
+                    <ul>
+                        <li>E-commerce enterprise</li>
+                        <li>Lojas com +1000 produtos</li>
+                        <li>Vendas B2B complexas</li>
+                        <li>Integrações ERP avançadas</li>
+                        <li>Marketplaces multicanal</li>
+                    </ul>
+                </div>
+                <div class="card joomla-card">
+                    <h3>🌐 Joomla - Use para:</h3>
+                    <ul>
+                        <li>Sites de associações</li>
+                        <li>Portais de notícias</li>
+                        <li>Sites governamentais</li>
+                        <li>Intranets corporativas</li>
+                        <li>Sites com múltiplos usuários</li>
+                    </ul>
+                </div>
+                <div class="card drupal-card">
+                    <h3>🏢 Drupal - Perfeito para:</h3>
+                    <ul>
+                        <li>Universidades e educação</li>
+                        <li>Portais corporativos grandes</li>
+                        <li>Sites governamentais</li>
+                        <li>Aplicações web complexas</li>
+                        <li>Projetos com alta customização</li>
+                    </ul>
+                </div>
+                <div class="card shopify-card">
+                    <h3>🛍️ Shopify - Escolha para:</h3>
+                    <ul>
+                        <li>Lojas virtuais iniciantes</li>
+                        <li>Dropshipping</li>
+                        <li>Vendas em redes sociais</li>
+                        <li>Empresas sem time técnico</li>
+                        <li>Foco apenas em vendas</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section id="timeline">
+        <div class="container">
+            <h2 class="section-title">Linha do Tempo</h2>
+            <div class="timeline">
+                <div class="timeline-item wordpress-item">
+                    <div class="timeline-content">
+                        <h3>2003 - WordPress</h3>
+                        <p>Matt Mullenweg e Mike Little criam o WordPress como fork do b2/cafelog</p>
+                    </div>
+                </div>
+                <div class="timeline-item drupal-item">
+                    <div class="timeline-content">
+                        <h3>2001 - Drupal</h3>
+                        <p>Dries Buytaert cria o Drupal como fórum de estudantes</p>
+                    </div>
+                </div>
+                <div class="timeline-item joomla-item">
+                    <div class="timeline-content">
+                        <h3>2005 - Joomla</h3>
+                        <p>Fork do Mambo CMS, criado por equipe de desenvolvedores</p>
+                    </div>
+                </div>
+                <div class="timeline-item magento-item">
+                    <div class="timeline-content">
+                        <h3>2008 - Magento</h3>
+                        <p>Varien Inc. lança o Magento como plataforma de e-commerce open source</p>
+                    </div>
+                </div>
+                <div class="timeline-item shopify-item">
+                    <div class="timeline-content">
+                        <h3>2006 - Shopify</h3>
+                        <p>Tobias Lütke lança a plataforma SaaS de e-commerce</p>
+                    </div>
+                </div>
+                <div class="timeline-item wordpress-item">
+                    <div class="timeline-content">
+                        <h3>2018 - Gutenberg</h3>
+                        <p>WordPress lança editor Gutenberg, revolucionando a criação de conteúdo</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section id="commands">
+        <div class="container">
+            <h2 class="section-title">Comandos e Desenvolvimento</h2>
+            
+            <div class="command-category wordpress-command-category">
+                <h3>📝 WordPress - WP-CLI</h3>
+                <div class="command-list">
+                    <div class="command-card wordpress-command-card">
+                        <h4>Instalação e Configuração</h4>
+                        <code>wp core download</code>
+                        <code>wp config create --dbname=...</code>
+                        <code>wp core install --url=... --title=...</code>
+                        <code>wp plugin install woocommerce --activate</code>
+                    </div>
+                    <div class="command-card wordpress-command-card">
+                        <h4>Gerenciamento de Conteúdo</h4>
+                        <code>wp post create --post_title="..."</code>
+                        <code>wp user create username email --role=editor</code>
+                        <code>wp theme activate twentytwentythree</code>
+                        <code>wp plugin update --all</code>
+                    </div>
+                    <div class="command-card wordpress-command-card">
+                        <h4>Manutenção e Backup</h4>
+                        <code>wp db export backup.sql</code>
+                        <code>wp cache flush</code>
+                        <code>wp rewrite flush</code>
+                        <code>wp core update</code>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="command-category magento-command-category">
+                <h3>🛒 Magento - CLI</h3>
+                <div class="command-list">
+                    <div class="command-card magento-command-card">
+                        <h4>Instalação e Setup</h4>
+                        <code>php bin/magento setup:install</code>
+                        <code>php bin/magento setup:upgrade</code>
+                        <code>php bin/magento setup:di:compile</code>
+                        <code>php bin/magento setup:static-content:deploy</code>
+                    </div>
+                    <div class="command-card magento-command-card">
+                        <h4>Cache e Indexação</h4>
+                        <code>php bin/magento cache:clean</code>
+                        <code>php bin/magento cache:flush</code>
+                        <code>php bin/magento indexer:reindex</code>
+                        <code>php bin/magento indexer:info</code>
+                    </div>
+                    <div class="command-card magento-command-card">
+                        <h4>Desenvolvimento</h4>
+                        <code>php bin/magento module:status</code>
+                        <code>php bin/magento module:enable Vendor_Module</code>
+                        <code>php bin/magento setup:db-schema:upgrade</code>
+                        <code>php bin/magento dev:urn-catalog:generate</code>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="command-category joomla-command-category">
+                <h3>🌐 Joomla - CLI</h3>
+                <div class="command-list">
+                    <div class="command-card joomla-command-card">
+                        <h4>Instalação e Extensões</h4>
+                        <code>php cli/joomla.php site:install</code>
+                        <code>php cli/joomla.php extension:install</code>
+                        <code>php cli/joomla.php extension:discover</code>
+                        <code>php cli/joomla.php update:joomla</code>
+                    </div>
+                    <div class="command-card joomla-command-card">
+                        <h4>Usuários e Conteúdo</h4>
+                        <code>php cli/joomla.php user:create</code>
+                        <code>php cli/joomla.php user:addtogroup</code>
+                        <code>php cli/joomla.php content:feature</code>
+                        <code>php cli/joomla.php site:down/up</code>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="command-category drupal-command-category">
+                <h3>🏢 Drupal - Drush</h3>
+                <div class="command-list">
+                    <div class="command-card drupal-command-card">
+                        <h4>Instalação e Módulos</h4>
+                        <code>drush site:install</code>
+                        <code>drush pm:enable module_name</code>
+                        <code>drush pm:download module_name</code>
+                        <code>drush config:import</code>
+                    </div>
+                    <div class="command-card drupal-command-card">
+                        <h4>Cache e Manutenção</h4>
+                        <code>drush cache:rebuild</code>
+                        <code>drush updatedb</code>
+                        <code>drush cron</code>
+                        <code>drush user:create</code>
+                    </div>
+                    <div class="command-card drupal-command-card">
+                        <h4>Desenvolvimento</h4>
+                        <code>drush generate:module</code>
+                        <code>drush config:export</code>
+                        <code>drush state:set system.maintenance_mode 1</code>
+                        <code>drush sql:dump --result-file=backup.sql</code>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="command-category shopify-command-category">
+                <h3>🛍️ Shopify - CLI & Liquid</h3>
+                <div class="command-list">
+                    <div class="command-card shopify-command-card">
+                        <h4>Shopify CLI</h4>
+                        <code>shopify theme init [name]</code>
+                        <code>shopify theme dev</code>
+                        <code>shopify theme push</code>
+                        <code>shopify theme pull</code>
+                    </div>
+                    <div class="command-card shopify-command-card">
+                        <h4>Liquid Templates</h4>
+                        <code>{{ product.title }}</code>
+                        <code>{% for item in cart.items %}</code>
+                        <code>{% if product.available %}</code>
+                        <code>{{ 'now' | date: "%Y" }}</code>
+                    </div>
+                    <div class="command-card shopify-command-card">
+                        <h4>API e Apps</h4>
+                        <code>shopify app init</code>
+                        <code>shopify app serve</code>
+                        <code>shopify app deploy</code>
+                        <code>shopify webhook trigger</code>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section id="errors">
+        <div class="container">
+            <h2 class="section-title">Erros Mais Comuns</h2>
+            <div class="error-list">
+                <div class="error-item">
+                    <h4>1. WordPress: White Screen of Death</h4>
+                    <p>Causado por plugin/theme com erro. Solução: Acessar via FTP e renomear pasta do plugin</p>
+                </div>
+                <div class="error-item">
+                    <h4>2. Magento: Cache e Indexação Travados</h4>
+                    <p>Problema comum em deployments. Solução: Limpar cache manualmente e reindexar</p>
+                </div>
+                <div class="error-item">
+                    <h4>3. Joomla: Erro de Permissões</h4>
+                    <p>Arquivos com permissões incorretas. Solução: CHMOD 755 para pastas, 644 para arquivos</p>
+                </div>
+                <div class="error-item">
+                    <h4>4. Drupal: WSOD após Update</h4>
+                    <p>Módulo incompatível após atualização. Solução: Acessar via Drush e desabilitar módulo</p>
+                </div>
+                <div class="error-item">
+                    <h4>5. Shopify: Limite de API</h4>
+                    <p>Apps fazendo muitas requisições. Solução: Otimizar código e usar cache</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section id="faq">
+        <div class="container">
+            <h2 class="section-title">Tira-Dúvidas</h2>
+            <div class="faq-container">
+                <div class="faq-item wordpress-faq-item">
+                    <div class="faq-question wordpress-faq-question">
+                        <span>WordPress vs outros CMS: quando escolher?</span>
+                        <span class="faq-toggle wordpress-faq-toggle">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p><strong>Escolha WordPress quando:</strong></p>
+                        <ul>
+                            <li>Precisa de algo rápido e fácil</li>
+                            <li>Orçamento limitado</li>
+                            <li>Site/blog simples</li>
+                            <li>Muitos plugins necessários</li>
+                            <li>Time não técnico</li>
+                        </ul>
+                        <p><strong>Considere alternativas quando:</strong></p>
+                        <ul>
+                            <li>Site corporativo complexo (Drupal)</li>
+                            <li>E-commerce enterprise (Magento)</li>
+                            <li>Multi-usuário avançado (Joomla)</li>
+                            <li>Foco total em e-commerce (Shopify)</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="faq-item magento-faq-item">
+                    <div class="faq-question magento-faq-question">
+                        <span>Magento Open Source vs Commerce?</span>
+                        <span class="faq-toggle magento-faq-toggle">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p><strong>Magento Open Source (Grátis):</strong></p>
+                        <ul>
+                            <li>Funcionalidades básicas de e-commerce</li>
+                            <li>Comunidade ativa</li>
+                            <li>Ideal para lojas médias</li>
+                            <li>Customização limitada</li>
+                        </ul>
+                        <p><strong>Magento Commerce (Pago):</strong></p>
+                        <ul>
+                            <li>Recursos B2B avançados</li>
+                            <li>Page Builder visual</li>
+                            <li>Suporte oficial Adobe</li>
+                            <li>Recursos de customer segmentation</li>
+                            <li>Ideal para enterprise</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="faq-item shopify-faq-item">
+                    <div class="faq-question shopify-faq-question">
+                        <span>Shopify vs WooCommerce: qual escolher?</span>
+                        <span class="faq-toggle shopify-faq-toggle">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p><strong>Shopify (SaaS):</strong></p>
+                        <ul>
+                            <li>Foco em vendas, não em tecnologia</li>
+                            <li>Previsibilidade de custos (mensalidade)</li>
+                            <li>Menos flexibilidade técnica</li>
+                            <li>Escalabilidade automática</li>
+                            <li>Ideal: Iniciantes, dropshipping</li>
+                        </ul>
+                        <p><strong>WooCommerce (WordPress):</strong></p>
+                        <ul>
+                            <li>Controle total sobre o site</li>
+                            <li>Custos variáveis (hosting, plugins)</li>
+                            <li>Máxima flexibilidade</li>
+                            <li>Responsabilidade técnica</li>
+                            <li>Ideal: Lojas customizadas, WordPress users</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="faq-item drupal-faq-item">
+                    <div class="faq-question drupal-faq-question">
+                        <span>Drupal vale a pena?</span>
+                        <span class="faq-toggle drupal-faq-toggle">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p><strong>Sim, para casos específicos!</strong> Drupal brilha em:</p>
+                        <ul>
+                            <li><strong>Sites governamentais:</strong> Segurança e compliance</li>
+                            <li><strong>Educação:</strong> Gestão de múltiplos campi e usuários</li>
+                            <li><strong>Enterprise:</strong> Integrações complexas e workflows</li>
+                            <li><strong>Conteúdo complexo:</strong> Estruturas de conteúdo customizadas</li>
+                            <li><strong>Multilíngue avançado:</strong> Suporte nativo robusto</li>
+                        </ul>
+                        <p><strong>Vantagens:</strong> Segurança, performance, flexibilidade</p>
+                        <p><strong>Desvantagens:</strong> Curva de aprendizado, desenvolvimento mais lento</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-signature">
+                    <p>Desenvolvido por Rafael Ferreira da Silva</p>
+                    <a href="https://www.linkedin.com/in/rafael-ferreira-dev/" class="linkedin-btn" target="_blank">
+                        <i class="fab fa-linkedin"></i>
+                        Conecte-se no LinkedIn
+                    </a>
+                </div>
+                <div>
+                    <p>Guia completo sobre WordPress, Magento, Joomla, Drupal e Shopify para desenvolvedores, empresas, e-commerces e entusiastas de tecnologia</p>
+                    <div class="hashtags">
+                        <span>#WordPress</span>
+                        <span>#Magento</span>
+                        <span>#Joomla</span>
+                        <span>#Drupal</span>
+                        <span>#Shopify</span>
+                        <span>#CMS</span>
+                        <span>#Ecommerce</span>
+                        <span>#DesenvolvimentoWeb</span>
+                        <span>#Programação</span>
+                        <span>#Tecnologia</span>
+                        <span>#Devs</span>
+                        <span>#CEO</span>
+                        <span>#EmpresasDeTecnologia</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // FAQ Toggle Functionality
+        document.querySelectorAll('.faq-question').forEach(question => {
+            question.addEventListener('click', () => {
+                const faqItem = question.parentElement;
+                const answer = question.nextElementSibling;
+                const toggle = question.querySelector('.faq-toggle');
+                
+                // Close all other FAQs
+                document.querySelectorAll('.faq-item').forEach(item => {
+                    if (item !== faqItem) {
+                        item.classList.remove('active');
+                        item.querySelector('.faq-toggle').textContent = '+';
+                    }
+                });
+                
+                // Toggle current FAQ
+                faqItem.classList.toggle('active');
+                toggle.textContent = faqItem.classList.contains('active') ? '−' : '+';
+            });
+        });
+    </script>
+</body>
+</html>
